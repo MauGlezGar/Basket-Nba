@@ -5,15 +5,17 @@ services:
   app:
     build: .
     ports:
-      - "8081:8081"
+      - "8080:8080"
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/pizzeria
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://db:5432/nbadb
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=secret
       - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.postgresql.Driver
       - SPRING_JPA_DATABASE_PLATFORM=org.hibernate.dialect.PostgreSQLDialect
       - SPRING_JPA_HIBERNATE_DDL_AUTO=update
       - SPRING_H2_CONSOLE_ENABLED=false
+      - NBA_API_KEY=0752fba05cb03d72acc3c3b12673d037
+      - SPRING_SQL_INIT_MODE=never
     depends_on:
       db:
         condition: service_healthy
@@ -25,9 +27,9 @@ services:
   db:
     image: postgres:16-alpine
     environment:
-      - POSTGRES_DB=pizzeria
-      - POSTGRES_USER=postgres
-      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
     ports:
       - "5432:5432"
     volumes:
